@@ -8,7 +8,8 @@ import CreateReview from "@/components/CreateReview";
 
 export default function NewReviewPage() {
   const router = useRouter();
-  const { user, loading } = useAuth();
+  const { user, loading } = useAuth(); 
+  
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null); // null = no search yet
