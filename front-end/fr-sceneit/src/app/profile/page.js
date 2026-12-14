@@ -55,7 +55,7 @@ export default function ProfilePage() {
   // show nothing while checking login
   if (loading || !user) return null;
 
-  return (
+    return (
     <main className="min-h-screen w-full bg-background-color flex flex-col md:flex-row items-start gap-8 p-10">
       {/* Profile information */}
       <div className="w-full md:w-80 shrink-0 rounded-lg bg-reviewContainer-color p-6 border-t-4 border-[#F5B841]">
@@ -88,9 +88,7 @@ export default function ProfilePage() {
                   <p className="text-sm font-bold">
                     {new Date(profile.createdAt).toLocaleDateString()}
                   </p>
-                  <p className="text-xs uppercase tracking-wide">
-                    Member since
-                  </p>
+                  <p className="text-xs uppercase tracking-wide">Member since</p>
                 </div>
               </div>
             </>
@@ -99,15 +97,13 @@ export default function ProfilePage() {
       </div>
 
       {/* The user's reviews */}
-      <div className="flex-1 min-w-0 flex flex-col gap-6 rounded-lg bg-reviewContainer-color p-8 [&>div]:w-full [&>div]:p-0">
+      <div className="flex-1 flex flex-col items-center gap-4">
         {error && <p className="text-red-400">{error}</p>}
 
         {loadingData ? (
           <p className="text-white">Loading your reviews...</p>
         ) : !error && reviews.length === 0 ? (
-          <p className="text-white">
-            You haven&apos;t written any reviews yet.
-          </p>
+          <p className="text-white">You haven&apos;t written any reviews yet.</p>
         ) : (
           reviews.map((review) => (
             <ReviewCard
