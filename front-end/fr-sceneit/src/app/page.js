@@ -23,8 +23,8 @@ export default function Home() {
 
       {loading ? (
         <p className="text-white">Loading reviews...</p>
-      ) : reviews.length === 0 ? (
-        <p className="text-white">No reviews yet. Be the first!</p>
+      ) : error ? null : reviews.length === 0 ? (
+        <p className="text-white">No reviews yet!</p>
       ) : (
         reviews.map((review) => (
           <ReviewCard
