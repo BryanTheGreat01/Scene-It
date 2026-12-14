@@ -1,6 +1,6 @@
 import { auth } from "@/lib/firebase";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
 
 export async function apiFetch(path, method = "GET", body = null) {
   // build the request headers
