@@ -1,27 +1,42 @@
-import ReviewCard from "../../components/review";
+"use client";
 
-const reviewBlock = [
-  {
-    id: 1,
-    name: "Bullet-Train",
-    userName: "John Doe",
-    stars: 4,
-    review: "Great Movie! i hope the trilogy comes out soon.",
-  },
-];
+import { useEffect, useState } from "react";
+import ReviewCard from "../../components/review";
+import { apiFetch } from "@/lib/api";
 
 export default function Home() {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Load the latest reviews once, when the page opens
+  useEffect(() => {
+    apiFetch("/api/reviews")
+      .then((data) => setReviews(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
-    <div className="flex flex-col items-center gap-4 min-h-screen bg-background-color p-5">
-      {reviewBlock.map((review) => (
-        <ReviewCard
-          key={review.id}
-          name={review.name}
-          userName={review.userName}
-          stars={review.stars}
-          review={review.review}
-        />
-      ))}
-    </div>
+    <main className="flex flex-col items-center gap-4 min-h-screen bg-background-color p-5">
+      {error && <p className="text-red-400">{error}</p>}
+
+      {loading ? (
+        <p className="text-white">Loading reviews...</p>
+      ) : reviews.length === 0 ? (
+        <p className="text-white">No reviews yet. Be the first!</p>
+      ) : (
+        reviews.map((review) => (
+          <ReviewCard
+            key={review.reviewId}
+            name={review.movieTitle}
+            userName={review.username}
+            stars={review.rating}
+            review={review.content}
+            posterUrl={review.posterUrl}
+          />
+        ))
+      )}
+    </main>
   );
 }
