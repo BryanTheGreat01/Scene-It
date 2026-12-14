@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
   --foreground: #171717;
+  --background-color: #111935;
+  --container-color: #f3f3f3;
+  --text-color: #000000;
+  --reviewContainer-color: #1F0D36;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-reviewContainer-color: var(--reviewContainer-color);
+  --color-container-color: var(--container-color);
+  --color-text-color: var(--text-color);
+  --color-background-color: var(--background-color);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
