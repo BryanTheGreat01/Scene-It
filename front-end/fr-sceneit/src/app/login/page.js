@@ -16,7 +16,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false); 
+  const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -136,16 +136,14 @@ export default function LoginPage() {
           }}
           className="text-sm text-slate-600 underline"
         >
-          {isSignUp
-            ? "Already have an account? Log in"
-            : "New here? Create an account"}
+          {isSignUp ? "Log in" : "Create an account"}
         </button>
       </form>
     </main>
   );
 }
 
-// turn Firebase error codes into messages 
+// turn Firebase error codes into messages
 function friendlyMessage(error) {
   switch (error.code) {
     case "auth/invalid-credential":
