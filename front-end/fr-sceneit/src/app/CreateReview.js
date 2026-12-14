@@ -35,17 +35,17 @@ export default function CreateReview({
     return (
         <section className="review-card">
 
-            //movie poster
+            {/*movie poster*/}
             <div className="w-36 shrink-0 rounded bg-[#7A7A7A]">
                 <img src={``} alt={`${movie.title} Poster`} />
             </div>
 
-            //review details
+            {/*review details*/}
             <div className="flex flex-col flex-1 min-w-0">
                 <h2 className="text-text-color text-2xl font-bold">{movie.title}</h2>
             </div>
 
-            //star rating WIP
+            {/*star rating WIP*/}
             <div className="flex items-center gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
                     <Star
@@ -57,7 +57,7 @@ export default function CreateReview({
                 ))}
             </div>
 
-            //review box
+            {/*review box*/}
             <div>
             <textarea
             placeholder="Write your review here..."
@@ -69,7 +69,7 @@ export default function CreateReview({
             />
             </div>
 
-            //submit button
+            {/*submit button*/}
             <div>
             <button type="submit"
             onClick={handleSubmit}
